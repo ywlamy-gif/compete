@@ -1,1 +1,0 @@
-{"name": "Hugging Face", "domain": "huggingface.co", "industry": "AI / ML platform", "tier": 1, "tracked_urls": [{"url": "https://huggingface.co/blog/feed.xml", "source_type": "rss", "signal_hint": "blog_post"}], "id": "huggingface", "tracked_url_count": 1, "signal_count": 50, "high_significance_count": 2, "last_signal_at": "2026-12-09T04:26:09.171705Z"}
