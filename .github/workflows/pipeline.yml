@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       COMPETE_LLM_PROVIDER: ${{ github.event.inputs.provider || 'gemini' }}
