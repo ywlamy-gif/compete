@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
+    COMPETE_LLM_MODEL: gemini-2.5-flash
       COMPETE_LLM_PROVIDER: ${{ github.event.inputs.provider || 'gemini' }}
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
