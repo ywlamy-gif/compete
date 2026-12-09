@@ -1,51 +1,311 @@
-# ============================================================
-# Competitor tracking configuration (config-driven pipeline).
-# Add competitors and the public URLs to track. No code changes needed.
-#
-# source_type drives which collector is used:
-#   static   -> httpx + selectolax + trafilatura (server-rendered pages)
-#   dynamic  -> Playwright (JS-heavy pages)
-#   rss      -> feedparser (blog/news feeds)
-#   jobs     -> jobs collector (careers pages / boards)
-# ============================================================
-
-defaults:
-  throttle_seconds: 2.0
-  respect_robots: true
+# compete 竞争对手监控配置（完整版，已合并银行 IR / careers 修正）
+# 用法：GitHub 网页打开 config/competitors.yaml → 点铅笔 → 全选删除原内容 → 粘贴本文件全部内容 → Commit changes
+# tier: 1 = 直接 IT 服务商竞争对手；tier: 2 = 银行客户/重点客户
+# signal_hint 合法值：other / press_release / funding_news / product_launch / job_posting / blog_post / pricing_change
 
 competitors:
-  - id: anthropic
-    name: Anthropic
-    domain: anthropic.com
-    industry: AI / LLM
+  - id: chinasoft
+    name: 中软国际 (Chinasoft)
+    domain: chinasofti.com
+    industry: IT Services
     tier: 1
     tracked_urls:
-      - url: https://www.anthropic.com/news
+      - url: https://www.chinasofti.com/
+        source_type: static
+        signal_hint: other
+      - url: https://www.chinasofti.com/pages/%E6%96%B0%E9%97%BB%E8%B5%84%E8%AE%AF/%E6%96%B0%E9%97%BB.html
         source_type: static
         signal_hint: press_release
-      - url: https://www.anthropic.com/pricing
+      - url: https://www.chinasofti.com/pages/investor-announcement
         source_type: static
-        signal_hint: pricing_change
-      - url: https://boards.greenhouse.io/anthropic
-        source_type: jobs
+        signal_hint: funding_news
+      - url: https://www.chinasofti.com/pages/ai-practice-list
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.chinasofti.com/pages/careers-gohire
+        source_type: static
         signal_hint: job_posting
 
-  - id: huggingface
-    name: Hugging Face
-    domain: huggingface.co
-    industry: AI / ML platform
+  - id: farben
+    name: 法本信息 (Farben)
+    domain: farbeninfo.com
+    industry: IT Services
     tier: 1
     tracked_urls:
-      - url: https://huggingface.co/blog/feed.xml
-        source_type: rss
+      - url: https://www.farbeninfo.com/
+        source_type: static
+        signal_hint: other
+      - url: https://www.farbeninfo.com/list_78/
+        source_type: static
+        signal_hint: press_release
+
+  - id: beyondsoft
+    name: 博彦科技 (Beyondsoft)
+    domain: beyondsoft.com
+    industry: IT Services
+    tier: 1
+    tracked_urls:
+      - url: https://www.beyondsoft.com/
+        source_type: static
+        signal_hint: other
+      - url: https://www.beyondsoft.com/news-center/news-release.html
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.beyondsoft.com/services/bigdata.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.beyondsoft.com/financial/data.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.beyondsoft.com/consultservice/index.html
+        source_type: static
+        signal_hint: other
+
+  - id: sunline
+    name: 长亮科技 (Sunline)
+    domain: sunline.cn
+    industry: FinTech
+    tier: 1
+    tracked_urls:
+      - url: https://www.sunline.cn/
+        source_type: static
+        signal_hint: other
+      - url: https://www.sunline.cn/cs-news.html
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.sunline.cn/solutions.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.sunline.cn/products.html
+        source_type: static
+        signal_hint: product_launch
+
+  - id: yusys
+    name: 宇信科技 (Yusys)
+    domain: yusys.com.cn
+    industry: FinTech
+    tier: 1
+    tracked_urls:
+      - url: https://www.yusys.com.cn/
+        source_type: static
+        signal_hint: other
+      - url: https://www.yusys.com.cn/bank.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.yusys.com.cn/common_solutions.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.yusys.com.cn/service-detail/69.html
+        source_type: static
+        signal_hint: other
+
+  - id: gientech
+    name: 中电金信 (GienTech)
+    domain: gientech.com
+    industry: FinTech
+    tier: 1
+    tracked_urls:
+      - url: https://www.gientech.com/
+        source_type: static
+        signal_hint: other
+      - url: https://www.gientech.com/news.html
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.gientech.com/industry-solutions/bank.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.gientech.com/product/763.html
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.gientech.com/white_book.html
+        source_type: static
+        signal_hint: blog_post
+      - url: https://www.gientech.com/case.html
+        source_type: static
+        signal_hint: other
+
+  - id: isoftstone
+    name: 软通动力 (iSoftStone)
+    domain: isoftstone.com
+    industry: IT Services
+    tier: 1
+    tracked_urls:
+      - url: https://www.isoftstone.com/
+        source_type: static
+        signal_hint: other
+      - url: https://www.isoftstone.com/zh-cn/htmls/news/20261028/2115318408359014400.html
+        source_type: static
+        signal_hint: funding_news
+      - url: https://www.isoftstone.com/zh-cn/htmls/news/20260825/2092249983097335808.html
+        source_type: static
+        signal_hint: funding_news
+      - url: https://www.isoftstone.com/zh-cn/htmls/rengongzhinengganzhijinhuayushujuhulian/index.html
+        source_type: static
         signal_hint: blog_post
 
-  - id: mistral
-    name: Mistral AI
-    domain: mistral.ai
-    industry: AI / LLM
+  - id: apj_software
+    name: APJ Software
+    domain: apjcorp.com.hk
+    industry: IT Services
     tier: 2
     tracked_urls:
-      - url: https://mistral.ai/news
-        source_type: dynamic
+      - url: https://www.apjcorp.com.hk/
+        source_type: static
+        signal_hint: other
+      - url: https://www.apjcorp.com.hk/about
+        source_type: static
+        signal_hint: other
+      - url: https://www.apjcorp.com.hk/services
+        source_type: static
         signal_hint: product_launch
+
+  - id: citi
+    name: Citibank / Citi
+    domain: citigroup.com
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.citigroup.com/global
+        source_type: static
+        signal_hint: other
+      - url: https://www.citigroup.com/global/news
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.citigroup.com/global/investors
+        source_type: static
+        signal_hint: funding_news
+      - url: https://jobs.citi.com/
+        source_type: static
+        signal_hint: job_posting
+
+  - id: standard_chartered
+    name: Standard Chartered Bank (渣打银行)
+    domain: sc.com
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.sc.com/en/
+        source_type: static
+        signal_hint: other
+      - url: https://www.sc.com/en/about/
+        source_type: static
+        signal_hint: other
+      - url: https://www.sc.com/en/media/press-releases
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.sc.com/en/investors/
+        source_type: static
+        signal_hint: funding_news
+      - url: https://www.sc.com/en/global-careers/
+        source_type: static
+        signal_hint: job_posting
+      - url: https://www.sc.com/en/campaigns/banking-on-digital-assets/
+        source_type: static
+        signal_hint: blog_post
+
+  - id: bank_of_communications
+    name: Bank of Communications (交通银行)
+    domain: bankcomm.com
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.bankcomm.com/
+        source_type: static
+        signal_hint: other
+      - url: https://www.bankcomm.com/wap/shtml/wap/cn/15605/list.shtml
+        source_type: static
+        signal_hint: funding_news
+      - url: https://job.bankcomm.com/
+        source_type: static
+        signal_hint: job_posting
+
+  - id: bank_of_china
+    name: Bank of China (中国银行)
+    domain: boc.cn
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.boc.cn/
+        source_type: static
+        signal_hint: other
+      - url: https://www.boc.cn/aboutboc/bi1/
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.boc.cn/custserv/bi2/
+        source_type: static
+        signal_hint: other
+      - url: https://www.boc.cn/aboutboc/bi4/
+        source_type: static
+        signal_hint: job_posting
+      - url: https://www.boc.cn/investor/
+        source_type: static
+        signal_hint: funding_news
+      - url: https://www.boc.cn/fimarkets/summarize/
+        source_type: static
+        signal_hint: blog_post
+      - url: https://www.boc.cn/aboutboc/ab8/
+        source_type: static
+        signal_hint: press_release
+
+  - id: anz
+    name: ANZ Bank
+    domain: anz.com.au
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.anz.com.au/
+        source_type: static
+        signal_hint: other
+      - url: https://www.anz.com.au/personal/
+        source_type: static
+        signal_hint: product_launch
+      - url: https://www.anz.com.au/shareholder/centre
+        source_type: static
+        signal_hint: funding_news
+      - url: https://www.anz.com.au/careers/
+        source_type: static
+        signal_hint: job_posting
+
+  - id: cba
+    name: Commonwealth Bank of Australia (CBA)
+    domain: commbank.com.au
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.commbank.com.au/
+        source_type: static
+        signal_hint: other
+      - url: https://www.commbank.com.au/personal/newsroom.html
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.commbank.com.au/about-us/investors.html
+        source_type: static
+        signal_hint: funding_news
+      - url: https://www.commbank.com.au/about-us/careers.html
+        source_type: static
+        signal_hint: job_posting
+
+  - id: fubon_hk
+    name: Fubon Bank (Hong Kong) (富邦银行香港)
+    domain: fubonbank.com.hk
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: https://www.fubonbank.com.hk/
+        source_type: static
+        signal_hint: other
+      - url: https://fubonbank.com.hk/tc/about-us/press-release.html
+        source_type: static
+        signal_hint: press_release
+      - url: https://fubonbank.com.hk/tc/about-us/investors-relations/index.html
+        source_type: static
+        signal_hint: funding_news
+      - url: https://fubonbank.com.hk/tc/careers.html
+        source_type: static
+        signal_hint: job_posting
+      - url: https://www.fubonbank.com.hk/tc/cards/latest-offer/promotion.html
+        source_type: static
+        signal_hint: pricing_change
+      - url: https://www.fubonbank.com.hk/tc/online-services/latest-offer/clp-promotion.html
+        source_type: static
+        signal_hint: pricing_change
