@@ -25,8 +25,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      COMPETE_LLM_MODEL: gemini-3.5-flash-lite
-      COMPETE_LLM_PROVIDER: ${{ github.event.inputs.provider || 'gemini' }}
+      COMPETE_LLM_PROVIDER: groq
+      COMPETE_LLM_MODEL: llama-3.3-70b-versatile
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       # Alerts are optional; set these repo secrets to enable.
