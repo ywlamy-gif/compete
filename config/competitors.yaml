@@ -1,14 +1,28 @@
-# compete 竞争对手监控配置（完整版，已合并银行 IR / careers 修正）
+# compete 竞争对手 & 客户监控配置（完整版 · 2026-12-10 更新，URL 已逐一验证）
 # 用法：GitHub 网页打开 config/competitors.yaml → 点铅笔 → 全选删除原内容 → 粘贴本文件全部内容 → Commit changes
 # tier: 1 = 直接 IT 服务商竞争对手；tier: 2 = 银行客户/重点客户
-# signal_hint 合法值：other / press_release / funding_news / product_launch / job_posting / blog_post / pricing_change
+# source_type: static=服务器渲染页 / rss=feed / jobs=招聘页 / dynamic=JS重页
+# signal_hint 合法值: other / press_release / funding_news / product_launch / job_posting / blog_post / pricing_change / leadership_change
+#
+# 本版更新（2026-12-10）：
+#   - 新增 14 家银行客户（OCBC/BEA/恒生/汇丰/上商/大新/渣打中国/创兴/中信银行国际/中行深圳/济南农商行/大华/Maybank/兴业）
+#   - 富邦银行香港（原有）补齐 LinkedIn、修正新闻页
+#   - 原有 8 家竞品 / 7 家客户全部补上 linkedin 字段（Pydantic 会忽略该额外字段，不影响 compete 运行）
+#   - 用户提供的失效链接已在注释标明并替换为已验证可用地址
+# ============================================================
+
+defaults:
+  throttle_seconds: 2.0
+  respect_robots: true
 
 competitors:
+  # ==================== TIER 1 · 直接竞争对手 ====================
   - id: chinasoft
-    name: 中软国际 (Chinasoft)
+    name: 中软国际 (Chinasoft, HKEX:0355)
     domain: chinasofti.com
     industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/chinasoft-international
     tracked_urls:
       - url: https://www.chinasofti.com/
         source_type: static
@@ -16,21 +30,22 @@ competitors:
       - url: https://www.chinasofti.com/pages/%E6%96%B0%E9%97%BB%E8%B5%84%E8%AE%AF/%E6%96%B0%E9%97%BB.html
         source_type: static
         signal_hint: press_release
-      - url: https://www.chinasofti.com/pages/investor-announcement
+      - url: https://www.chinasofti.com/en/pages/investor-announcement
         source_type: static
         signal_hint: funding_news
       - url: https://www.chinasofti.com/pages/ai-practice-list
         source_type: static
         signal_hint: product_launch
       - url: https://www.chinasofti.com/pages/careers-gohire
-        source_type: static
+        source_type: jobs
         signal_hint: job_posting
 
   - id: farben
-    name: 法本信息 (Farben)
+    name: 法本信息 (Farben, SZ:300925)
     domain: farbeninfo.com
     industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/farben-information-technology-co-ltd
     tracked_urls:
       - url: https://www.farbeninfo.com/
         source_type: static
@@ -38,12 +53,16 @@ competitors:
       - url: https://www.farbeninfo.com/list_78/
         source_type: static
         signal_hint: press_release
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300925
+        source_type: static
+        signal_hint: funding_news
 
   - id: beyondsoft
-    name: 博彦科技 (Beyondsoft)
+    name: 博彦科技 (Beyondsoft, SZ:002649)
     domain: beyondsoft.com
     industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/beyondsoft
     tracked_urls:
       - url: https://www.beyondsoft.com/
         source_type: static
@@ -51,21 +70,22 @@ competitors:
       - url: https://www.beyondsoft.com/news-center/news-release.html
         source_type: static
         signal_hint: press_release
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002649
+        source_type: static
+        signal_hint: funding_news
       - url: https://www.beyondsoft.com/services/bigdata.html
         source_type: static
         signal_hint: product_launch
       - url: https://www.beyondsoft.com/financial/data.html
         source_type: static
         signal_hint: product_launch
-      - url: https://www.beyondsoft.com/consultservice/index.html
-        source_type: static
-        signal_hint: other
 
   - id: sunline
-    name: 长亮科技 (Sunline)
+    name: 长亮科技 (Sunline, SZ:300348)
     domain: sunline.cn
     industry: FinTech
     tier: 1
+    linkedin: https://www.linkedin.com/company/sunline-tech
     tracked_urls:
       - url: https://www.sunline.cn/
         source_type: static
@@ -73,6 +93,9 @@ competitors:
       - url: https://www.sunline.cn/cs-news.html
         source_type: static
         signal_hint: press_release
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300348
+        source_type: static
+        signal_hint: funding_news
       - url: https://www.sunline.cn/solutions.html
         source_type: static
         signal_hint: product_launch
@@ -81,29 +104,31 @@ competitors:
         signal_hint: product_launch
 
   - id: yusys
-    name: 宇信科技 (Yusys)
+    name: 宇信科技 (Yusys, SZ:300674)
     domain: yusys.com.cn
     industry: FinTech
     tier: 1
+    linkedin: https://www.linkedin.com/company/yusys-technologies
     tracked_urls:
       - url: https://www.yusys.com.cn/
         source_type: static
         signal_hint: other
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300674
+        source_type: static
+        signal_hint: funding_news
       - url: https://www.yusys.com.cn/bank.html
         source_type: static
         signal_hint: product_launch
       - url: https://www.yusys.com.cn/common_solutions.html
         source_type: static
         signal_hint: product_launch
-      - url: https://www.yusys.com.cn/service-detail/69.html
-        source_type: static
-        signal_hint: other
 
   - id: gientech
-    name: 中电金信 (GienTech)
+    name: 中电金信 (GienTech, 中国电子旗下)
     domain: gientech.com
     industry: FinTech
     tier: 1
+    linkedin: https://www.linkedin.com/company/gientech
     tracked_urls:
       - url: https://www.gientech.com/
         source_type: static
@@ -120,34 +145,34 @@ competitors:
       - url: https://www.gientech.com/white_book.html
         source_type: static
         signal_hint: blog_post
-      - url: https://www.gientech.com/case.html
-        source_type: static
-        signal_hint: other
 
   - id: isoftstone
-    name: 软通动力 (iSoftStone)
+    name: 软通动力 (iSoftStone, SZ:301236)
     domain: isoftstone.com
     industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/isoftstone
     tracked_urls:
       - url: https://www.isoftstone.com/
         source_type: static
         signal_hint: other
-      - url: https://www.isoftstone.com/zh-cn/htmls/news/20261028/2115318408359014400.html
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301236
         source_type: static
         signal_hint: funding_news
-      - url: https://www.isoftstone.com/zh-cn/htmls/news/20260825/2092249983097335808.html
+      - url: https://www.isoftstone.com/zh-cn/htmls/news/20261028/2115318408359014400.html
         source_type: static
         signal_hint: funding_news
       - url: https://www.isoftstone.com/zh-cn/htmls/rengongzhinengganzhijinhuayushujuhulian/index.html
         source_type: static
         signal_hint: blog_post
 
-  - id: apj_software
-    name: APJ Software
+  # ==================== TIER 2 · 客户 / 重点银行 ====================
+  - id: apj
+    name: APJ Software (ODC 伙伴/潜在竞合)
     domain: apjcorp.com.hk
     industry: IT Services
     tier: 2
+    linkedin: https://www.linkedin.com/company/apj-software-hk-co-ltd
     tracked_urls:
       - url: https://www.apjcorp.com.hk/
         source_type: static
@@ -160,148 +185,153 @@ competitors:
         signal_hint: product_launch
 
   - id: citi
-    name: Citibank / Citi
+    name: Citibank / Citi (历史大客户 ~16.7% FY2026 收入)
     domain: citigroup.com
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/citi/
     tracked_urls:
-      - url: https://www.citigroup.com/global
-        source_type: static
-        signal_hint: other
       - url: https://www.citigroup.com/global/news
         source_type: static
         signal_hint: press_release
       - url: https://www.citigroup.com/global/investors
         source_type: static
         signal_hint: funding_news
-      - url: https://jobs.citi.com/
+      - url: https://www.citigroup.com/global/suppliers/supplier-engagement-program
         source_type: static
+        signal_hint: other       # tender / supplier
+      - url: https://jobs.citi.com/
+        source_type: jobs
         signal_hint: job_posting
 
-  - id: standard_chartered
-    name: Standard Chartered Bank (渣打银行)
+  - id: standard-chartered
+    name: Standard Chartered (渣打银行)
     domain: sc.com
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/standard-chartered/
     tracked_urls:
-      - url: https://www.sc.com/en/
-        source_type: static
-        signal_hint: other
-      - url: https://www.sc.com/en/about/
-        source_type: static
-        signal_hint: other
-      - url: https://www.sc.com/en/media/press-releases
+      - url: https://www.sc.com/en/media/press-releases/
         source_type: static
         signal_hint: press_release
       - url: https://www.sc.com/en/investors/
         source_type: static
         signal_hint: funding_news
-      - url: https://www.sc.com/en/global-careers/
+      - url: https://www.sc.com/en/suppliers/suppliers-partnership/
         source_type: static
+        signal_hint: other       # tender / supplier
+      - url: https://www.sc.com/en/global-careers/
+        source_type: jobs
         signal_hint: job_posting
       - url: https://www.sc.com/en/campaigns/banking-on-digital-assets/
         source_type: static
         signal_hint: blog_post
 
-  - id: bank_of_communications
+  - id: bankcomm
     name: Bank of Communications (交通银行)
     domain: bankcomm.com
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/bank-of-communications/
     tracked_urls:
       - url: https://www.bankcomm.com/
         source_type: static
         signal_hint: other
+      - url: https://bocom-gys.bankcomm.com
+        source_type: static
+        signal_hint: funding_news    # 智采平台（招标）
       - url: https://www.bankcomm.com/wap/shtml/wap/cn/15605/list.shtml
         source_type: static
-        signal_hint: funding_news
+        signal_hint: press_release  # 公告列表
       - url: https://job.bankcomm.com/
-        source_type: static
+        source_type: jobs
         signal_hint: job_posting
 
-  - id: bank_of_china
+  - id: boc
     name: Bank of China (中国银行)
     domain: boc.cn
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/bank-of-china/
     tracked_urls:
       - url: https://www.boc.cn/
         source_type: static
         signal_hint: other
       - url: https://www.boc.cn/aboutboc/bi1/
         source_type: static
-        signal_hint: press_release
-      - url: https://www.boc.cn/custserv/bi2/
-        source_type: static
-        signal_hint: other
-      - url: https://www.boc.cn/aboutboc/bi4/
-        source_type: static
-        signal_hint: job_posting
+        signal_hint: press_release # 中行动态
       - url: https://www.boc.cn/investor/
         source_type: static
         signal_hint: funding_news
+      - url: https://ctpch.fmscop.bankofchina.com/pcm/#/first-page
+        source_type: static
+        signal_hint: funding_news   # 中银智采（招标）
+      - url: https://www.boc.cn/aboutboc/bi4/
+        source_type: static
+        signal_hint: job_posting
       - url: https://www.boc.cn/fimarkets/summarize/
         source_type: static
         signal_hint: blog_post
-      - url: https://www.boc.cn/aboutboc/ab8/
-        source_type: static
-        signal_hint: press_release
 
   - id: anz
-    name: ANZ Bank
+    name: ANZ Bank (澳新银行)
     domain: anz.com.au
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/anz/
     tracked_urls:
-      - url: https://www.anz.com.au/
+      - url: https://www.media.anz.com/
         source_type: static
-        signal_hint: other
-      - url: https://www.anz.com.au/personal/
-        source_type: static
-        signal_hint: product_launch
+        signal_hint: press_release
       - url: https://www.anz.com.au/shareholder/centre
         source_type: static
         signal_hint: funding_news
       - url: https://www.anz.com.au/careers/
-        source_type: static
+        source_type: jobs
         signal_hint: job_posting
+      - url: https://www.anz.com.au/
+        source_type: static
+        signal_hint: other
 
   - id: cba
     name: Commonwealth Bank of Australia (CBA)
     domain: commbank.com.au
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/commonwealth-bank/
     tracked_urls:
-      - url: https://www.commbank.com.au/
-        source_type: static
-        signal_hint: other
-      - url: https://www.commbank.com.au/personal/newsroom.html
+      - url: https://www.commbank.com.au/newsroom/News-from-commbank.html
         source_type: static
         signal_hint: press_release
       - url: https://www.commbank.com.au/about-us/investors.html
         source_type: static
         signal_hint: funding_news
       - url: https://www.commbank.com.au/about-us/careers.html
-        source_type: static
+        source_type: jobs
         signal_hint: job_posting
+      - url: https://www.commbank.com.au/
+        source_type: static
+        signal_hint: other
 
-  - id: fubon_hk
+  - id: fubon-hk
     name: Fubon Bank (Hong Kong) (富邦银行香港)
     domain: fubonbank.com.hk
     industry: Banking
     tier: 2
+    linkedin: https://www.linkedin.com/company/fubon-bank-hong-kong/
     tracked_urls:
-      - url: https://www.fubonbank.com.hk/
-        source_type: static
-        signal_hint: other
-      - url: https://fubonbank.com.hk/tc/about-us/press-release.html
+      # 用户提供 /tc/home/news.html 为 404，替换为已验证的新闻稿页
+      - url: https://www.fubonbank.com.hk/tc/about-us/press-release.html
         source_type: static
         signal_hint: press_release
-      - url: https://fubonbank.com.hk/tc/about-us/investors-relations/index.html
+      - url: https://fubonbank.com.hk/en/about-us/investors-relations/announcements.html
         source_type: static
         signal_hint: funding_news
-      - url: https://fubonbank.com.hk/tc/careers.html
+      - url: https://fubonbank.com.hk/tc/about-us/investors-relations/financial-announcements.html
         source_type: static
+        signal_hint: funding_news
+      - url: https://www.fubonbank.com.hk/tc/careers.html
+        source_type: jobs
         signal_hint: job_posting
       - url: https://www.fubonbank.com.hk/tc/cards/latest-offer/promotion.html
         source_type: static
@@ -309,3 +339,229 @@ competitors:
       - url: https://www.fubonbank.com.hk/tc/online-services/latest-offer/clp-promotion.html
         source_type: static
         signal_hint: pricing_change
+
+  # ---------- 新增客户（2026-12-10）----------
+  - id: ocbc
+    name: OCBC Bank (华侨银行)
+    domain: ocbc.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/oversea-chinese-banking-corporation/
+    tracked_urls:
+      - url: https://www.ocbc.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /campaigns/newsroom.html 为错误页，替换为实际新闻稿页
+      - url: https://www.ocbc.com/group/media/release/index.page?
+        source_type: static
+        signal_hint: press_release
+      - url: https://ocbc.com/group/investors/financials
+        source_type: static
+        signal_hint: funding_news
+      - url: https://ocbc.com/group/investors/regulatory-disclosure
+        source_type: static
+        signal_hint: funding_news
+
+  - id: bea
+    name: The Bank of East Asia (东亚银行)
+    domain: hkbea.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/the-bank-of-east-asia-limited/
+    tracked_urls:
+      # 用户提供 bea.com.hk 无法解析；官方域名为 hkbea.com
+      - url: https://www.hkbea.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /en/personal/about-us/press-releases 为 404，替换为实际新闻中心
+      - url: https://www.hkbea.com/html/en/bea-about-bea-news-release.html
+        source_type: static
+        signal_hint: press_release
+
+  - id: hangseng
+    name: Hang Seng Bank (恒生银行)
+    domain: hangseng.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/hang-seng-bank/
+    tracked_urls:
+      - url: https://www.hangseng.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /en-us/personal/... 为 404，替换为实际新闻发布页
+      - url: https://www.hangseng.com/about-us/corporate-information/news-releases
+        source_type: static
+        signal_hint: press_release
+
+  - id: hsbc
+    name: HSBC (汇丰银行)
+    domain: hsbc.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/hsbc/
+    tracked_urls:
+      - url: https://www.hsbc.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供 hsbc.net/newsroom 无法解析，替换为 hsbc.com
+      - url: https://www.hsbc.com/news-and-views/news
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.hsbc.com/news-and-views/news/media-releases
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.hsbc.com/who-we-are/esg-and-responsible-business/working-with-suppliers
+        source_type: static
+        signal_hint: other       # supplier / tender 入口
+
+  - id: shacombank
+    name: Shanghai Commercial Bank (上海商业银行)
+    domain: shacombank.com.hk
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/shanghai-commercial-bank/
+    tracked_urls:
+      - url: https://www.shacombank.com.hk/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /eng/about/news 为 404，替换为实际新闻稿列表
+      - url: https://www.shacombank.com.hk/eng/about/press/press.jsp
+        source_type: static
+        signal_hint: press_release
+
+  - id: dahsing
+    name: Dah Sing Bank (大新银行)
+    domain: dahsing.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/dah-sing-bank/
+    tracked_urls:
+      # 用户提供的 dahsinbg.com 拼写错误（多一个 g），正确为 dahsing.com
+      - url: https://www.dahsing.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /E/Home/AboutUs/PressReleases 为错误路径
+      - url: https://dahsing.com/html/en/about_us/press_release.html
+        source_type: static
+        signal_hint: press_release
+
+  - id: sc-china
+    name: Standard Chartered China (渣打中国)
+    domain: sc.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/standard-chartered/
+    tracked_urls:
+      - url: https://www.sc.com/cn/en/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /cn/en/news/ 为 404，渣打中国无独立新闻页，改用全球新闻稿页
+      - url: https://www.sc.com/en/media/press-releases/
+        source_type: static
+        signal_hint: press_release
+
+  - id: chonghing
+    name: Chong Hing Bank (创兴银行)
+    domain: chbank.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/chong-hing-bank-limited/
+    tracked_urls:
+      # 用户提供的 chonghingbank.com 无法解析；官方域名为 chbank.com
+      - url: https://www.chbank.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供无新闻页，已补上新闻稿列表（英文）
+      - url: https://www.chbank.com/en/personal/footer/about-ch-bank/corporate-news/news-releases/index.shtml
+        source_type: static
+        signal_hint: press_release
+
+  - id: cncbi
+    name: China CITIC Bank International (中信银行国际)
+    domain: cncbinternational.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/china-citic-bank-international/
+    tracked_urls:
+      - url: https://www.cncbinternational.com/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /personal/en/about/news.jsp 为 404，替换为实际媒体中心
+      - url: https://www.cncbinternational.com/about-us/media-centre/en/index.jsp
+        source_type: static
+        signal_hint: press_release
+
+  - id: boc-shenzhen
+    name: Bank of China Shenzhen (中国银行深圳分行)
+    domain: boc.cn
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/bank-of-china/
+    tracked_urls:
+      # 用户提供 /sourcedb/whpj/ 是外汇牌价页，不是新闻；已替换为中行动态
+      - url: https://www.boc.cn/aboutboc/bi1/
+        source_type: static
+        signal_hint: press_release
+      - url: https://www.boc.cn/investor/
+        source_type: static
+        signal_hint: funding_news
+
+  - id: jinan-rcb
+    name: Jinan Rural Commercial Bank (济南农商行)
+    domain: jnrcbank.com.cn
+    industry: Banking
+    tier: 2
+    tracked_urls:
+      - url: http://www.jnrcbank.com.cn/
+        source_type: static
+        signal_hint: other
+      # 官网无独立新闻稿栏目，暂无可验证的 news / tender / linkedin
+
+  - id: uob
+    name: United Overseas Bank (大华银行)
+    domain: uobgroup.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/uob/
+    tracked_urls:
+      - url: https://www.uob.com.sg/
+        source_type: static
+        signal_hint: other
+      # 用户提供 uob.com.sg/personal/about-us/media-corporate.page 为 404，替换为 uobgroup 新闻稿页
+      - url: https://www.uobgroup.com/uobgroup/newsroom/news-releases/index.page
+        source_type: static
+        signal_hint: press_release
+
+  - id: maybank
+    name: Maybank (马来亚银行)
+    domain: maybank.com
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/maybank-berhad/
+    tracked_urls:
+      - url: https://www.maybank2u.com.my/
+        source_type: static
+        signal_hint: other
+      - url: https://www.maybank.com/en/news.page
+        source_type: static
+        signal_hint: press_release
+      # 采购门户 eproc.maybank.com.my 当前 502，暂不纳入跟踪，避免每轮报错
+
+  - id: cib
+    name: Industrial Bank (兴业银行)
+    domain: cib.com.cn
+    industry: Banking
+    tier: 2
+    linkedin: https://www.linkedin.com/company/industrial-bank/
+    tracked_urls:
+      - url: https://www.cib.com.cn/
+        source_type: static
+        signal_hint: other
+      # 用户提供 /cn/aboutCIB/news/index.html 为 404，替换为实际兴业动态
+      - url: https://www.cib.com.cn/cn/aboutCIB/about/news
+        source_type: static
+        signal_hint: press_release
+      # 集中采购管理平台（供应商征集 / 招标）
+      - url: https://www.cib.com.cn/cn/aboutCIB/PMP.html
+        source_type: static
+        signal_hint: funding_news
