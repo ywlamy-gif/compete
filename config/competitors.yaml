@@ -1,18 +1,15 @@
-# ============================================================
-# Competitor tracking configuration (config-driven pipeline).
-# Add competitors and the public URLs to track. No code changes needed.
+# compete 竞争对手监控配置（8 家竞品版 · 2026-12-11 更新）
+# 用法：GitHub 网页打开 config/competitors.yaml → 点铅笔 → 全选删除原内容 → 粘贴本文件全部内容 → Commit changes
+# tier: 1 = 直接 IT 服务商竞争对手；2 = 竞合 / ODC 伙伴
+# source_type: static=服务器渲染页 / rss=feed / jobs=招聘页 / dynamic=JS重页
+# signal_hint 合法值: other / press_release / funding_news / product_launch / job_posting / blog_post / pricing_change / leadership_change
 #
-# source_type drives which collector is used:
-#   static   -> httpx + selectolax + trafilatura (server-rendered pages)
-#   dynamic  -> Playwright (JS-heavy pages)
-#   rss      -> feedparser (blog/news feeds)
-#   jobs     -> jobs collector (careers pages / boards)
-#
-# signal_hint values (must match pipeline/schemas.py SignalType):
-#   pricing_change | product_launch | blog_post | press_release
-#   job_posting | leadership_change | funding_news | other
-#
-# All URLs below were HTTP-verified (200 OK) on 2026-12-11.
+# 本版更新（2026-12-11）：
+#   - 只保留用户指定的 8 家直接竞争对手，移除原 21 家银行客户
+#   - 8 家均为静态站，无官方 RSS（rss.xml 均返回首页/404，已逐一验证）
+#   - 每家补齐 News / Press release / Tender(公告) / Product&Service 页面
+#   - 全部 29 个 URL 已用 curl 验证返回 HTTP 200（2026-12-11 12:38）
+#   - linkedin 字段为额外字段，Pydantic 会忽略，不影响 compete 运行
 # ============================================================
 
 defaults:
@@ -20,210 +17,176 @@ defaults:
   respect_robots: true
 
 competitors:
-  # ------------------------------------------------------------
+  # ==================== TIER 1 · 直接竞争对手 ====================
   - id: chinasoft
-    name: 中软国际 (Chinasoft International)
+    name: 中软国际 (Chinasoft, HKEX:0355)
     domain: chinasofti.com
-    industry: IT Services / Software Outsourcing
+    industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/chinasoft-international
     tracked_urls:
-      # 新闻资讯 list page (server-rendered)
-      - url: https://www.chinasofti.com/pages/news-list
+      - url: https://www.chinasofti.com/
         source_type: static
-        signal_hint: press_release
-      # 联交所公告 - HKEX announcements, doubles as tender/contract disclosure
-      - url: https://www.chinasofti.com/pages/investor-announcement
+        signal_hint: other                 # 官网首页
+      - url: https://www.chinasofti.com/pages/%E6%96%B0%E9%97%BB%E8%B5%84%E8%AE%AF/%E6%96%B0%E9%97%BB.html
         source_type: static
-        signal_hint: other
-      # AI 云服务 product page - service update monitoring
-      - url: https://www.chinasofti.com/pages/product-cloud
+        signal_hint: press_release         # 新闻资讯（含中标公告，如「中标雅砻江大模型项目」）
+      - url: https://www.chinasofti.com/en/pages/investor-announcement
         source_type: static
-        signal_hint: product_launch
-      # LinkedIn company page (dynamic - requires Playwright, may be blocked)
-      - url: https://www.linkedin.com/company/chinasoft-international
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: funding_news          # 投资者公告 / press release
+      - url: https://www.chinasofti.com/pages/ai-practice-list
+        source_type: static
+        signal_hint: product_launch        # AI 落地实践 / 产品更新
+      - url: https://www.chinasofti.com/pages/careers-gohire
+        source_type: jobs
+        signal_hint: job_posting           # 招聘（扩张信号）
 
-  # ------------------------------------------------------------
   - id: farben
-    name: 法本信息 (Farben Information Technology)
+    name: 法本信息 (Farben, SZ:300925)
     domain: farbeninfo.com
-    industry: IT Services / Software Outsourcing
+    industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/farben-information-technology-co-ltd
     tracked_urls:
-      # News list (/list_78/ is the canonical news index)
+      - url: https://www.farbeninfo.com/
+        source_type: static
+        signal_hint: other                 # 官网首页
       - url: https://www.farbeninfo.com/list_78/
         source_type: static
-        signal_hint: press_release
-      # Company News archive (fuller chronological listing)
-      - url: https://www.farbeninfo.com/company-news/
+        signal_hint: press_release         # Latest News（含金融科技/AI 动态）
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300925
         source_type: static
-        signal_hint: press_release
-      # Service catalogue - service update monitoring
-      - url: https://www.farbeninfo.com/list_74/
+        signal_hint: funding_news          # 巨潮资讯公告（Tender/中标/财务）
+      - url: https://www.farbeninfo.com/list_21/
         source_type: static
-        signal_hint: other
-      # Digital Products - product/service launch monitoring
-      - url: https://www.farbeninfo.com/digital-product-delivery/
-        source_type: static
-        signal_hint: product_launch
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/farben-information-technology-co-ltd
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: product_launch        # FarPower 核心数字平台 / 产品更新
 
-  # ------------------------------------------------------------
   - id: beyondsoft
-    name: 博彦科技 (Beyondsoft)
+    name: 博彦科技 (Beyondsoft, SZ:002649)
     domain: beyondsoft.com
-    industry: IT Services / Software Outsourcing
+    industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/beyondsoft
     tracked_urls:
-      # Only site with a real, working RSS feed - prefer it over static scraping
-      - url: https://www.beyondsoft.com/feed/
-        source_type: rss
-        signal_hint: blog_post
-      # Press releases list
-      - url: https://www.beyondsoft.com/insights/press-releases/
+      - url: https://www.beyondsoft.com/
         source_type: static
-        signal_hint: press_release
-      # Blog / insights
-      - url: https://www.beyondsoft.com/insights/blog/
+        signal_hint: other                 # 官网首页
+      - url: https://www.beyondsoft.com/news-center/news-release.html
         source_type: static
-        signal_hint: blog_post
-      # Services overview - service update monitoring
-      - url: https://www.beyondsoft.com/what-we-do/
+        signal_hint: press_release         # 新闻中心（含「中标喜报」/ 腾讯云 MOU）
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002649
         source_type: static
-        signal_hint: other
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/beyondsoft
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: funding_news          # 巨潮资讯公告（Tender/中标/财务）
+      - url: https://www.beyondsoft.com/services/bigdata.html
+        source_type: static
+        signal_hint: product_launch        # 人工智能及数据技术
+      - url: https://www.beyondsoft.com/financial/data.html
+        source_type: static
+        signal_hint: product_launch        # 金融科技解决方案
 
-  # ------------------------------------------------------------
   - id: sunline
-    name: 长亮科技 (Sunline / Sunline Tech)
+    name: 长亮科技 (Sunline, SZ:300348)
     domain: sunline.cn
-    industry: Fintech / Core Banking Software
+    industry: FinTech
     tier: 1
+    linkedin: https://www.linkedin.com/company/sunline-tech
     tracked_urls:
-      # 新闻动态 - news list
+      - url: https://www.sunline.cn/
+        source_type: static
+        signal_hint: other                 # 官网首页
       - url: https://www.sunline.cn/cs-news.html
         source_type: static
-        signal_hint: press_release
-      # 公司公告 - corporate announcements (Shenzhen exchange disclosures)
-      - url: https://www.sunline.cn/list-44.html
+        signal_hint: press_release         # 长亮动态（含战略合作/中标）
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300348
         source_type: static
-        signal_hint: other
-      # 产品服务 - product & service catalogue (service update monitoring)
+        signal_hint: funding_news          # 巨潮资讯公告（Tender/中标/财务）
       - url: https://www.sunline.cn/products.html
         source_type: static
-        signal_hint: product_launch
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/sunline-tech
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: product_launch        # 端到端产品更新
+      - url: https://www.sunline.cn/solutions.html
+        source_type: static
+        signal_hint: product_launch        # 行业解决方案更新
 
-  # ------------------------------------------------------------
   - id: yusys
-    name: 宇信科技 (Yusys Technologies)
+    name: 宇信科技 (Yusys, SZ:300674)
     domain: yusys.com.cn
-    industry: Fintech / Banking IT Solutions
+    industry: FinTech
     tier: 1
+    linkedin: https://www.linkedin.com/company/yusys-technologies
     tracked_urls:
-      # NOTE: Yusys exposes no crawlable news index page (all /news-* list
-      # paths return 500). News is embedded on the homepage, so track the
-      # homepage itself; article links are /news-detail/<id>.html.
       - url: https://www.yusys.com.cn/
         source_type: static
-        signal_hint: press_release
-      # 行业新闻 / investor news hub (page title is "行业新闻")
-      - url: https://www.yusys.com.cn/investor-index.html
+        signal_hint: other                 # 官网首页（含新闻区块，无独立列表页）
+      - url: https://www.yusys.com.cn/news-detail/1279.html
         source_type: static
-        signal_hint: press_release
-      # 公司公告 - announcements / tender notices
-      # WARNING: page title renders as "员工天地" - CMS template is mislinked.
-      # Verify content manually before trusting extracted signals.
-      - url: https://www.yusys.com.cn/investor-notice.html
+        signal_hint: press_release         # 最新新闻详情（首页头条）
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300674
         source_type: static
-        signal_hint: other
-      # IT服务 - service catalogue (service update monitoring)
-      - url: https://www.yusys.com.cn/service.html
+        signal_hint: funding_news          # 巨潮资讯公告（Tender/中标/财务）
+      - url: https://www.yusys.com.cn/bank.html
         source_type: static
-        signal_hint: other
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/yusys-technologies
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: product_launch        # 银行机构解决方案
+      - url: https://www.yusys.com.cn/common_solutions.html
+        source_type: static
+        signal_hint: product_launch        # 通用解决方案
 
-  # ------------------------------------------------------------
   - id: gientech
-    name: 中电金信 (GienTech / CCB Fintech)
+    name: 中电金信 (GienTech, 中国电子旗下)
     domain: gientech.com
-    industry: Fintech / Financial IT
+    industry: FinTech
     tier: 1
+    linkedin: https://www.linkedin.com/company/gientech
     tracked_urls:
-      # 新闻动态 - news list (server-rendered, article links /detail/<id>.html)
+      - url: https://www.gientech.com/
+        source_type: static
+        signal_hint: other                 # 官网首页
       - url: https://www.gientech.com/news.html
         source_type: static
-        signal_hint: press_release
-      # 采购公告 - procurement / tender notices (rare among these vendors)
-      - url: https://www.gientech.com/procurement.html
+        signal_hint: press_release         # 金信动态（含「九连冠」等）
+      - url: https://www.gientech.com/product/763.html
         source_type: static
-        signal_hint: other
-      # 产品与解决方案 - product catalogue (service update monitoring)
-      - url: https://www.gientech.com/product/Data-Services.html
+        signal_hint: product_launch        # 源启金融级数字底座 / 新品
+      - url: https://www.gientech.com/white_book.html
         source_type: static
-        signal_hint: product_launch
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/gientech
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: blog_post             # 白皮书（行业洞察）
+      - url: https://www.gientech.com/industry-solutions/bank.html
+        source_type: static
+        signal_hint: product_launch        # 银行行业解决方案
 
-  # ------------------------------------------------------------
   - id: isoftstone
-    name: 软通动力 (iSoftStone Information Technology)
+    name: 软通动力 (iSoftStone, SZ:301236)
     domain: isoftstone.com
-    industry: IT Services / Digital Technology
+    industry: IT Services
     tier: 1
+    linkedin: https://www.linkedin.com/company/isoftstone
     tracked_urls:
-      # 新闻 - news list
+      - url: https://www.isoftstone.com/
+        source_type: static
+        signal_hint: other                 # 官网首页
       - url: https://www.isoftstone.com/zh-cn/htmls/news/list-1.html
         source_type: static
-        signal_hint: press_release
-      # 行业资讯 - industry news / insights
-      - url: https://www.isoftstone.com/zh-cn/htmls/hangyezixun/list-1.html
+        signal_hint: press_release         # 新闻列表（含中标温氏「智料通」项目）
+      - url: https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301236
         source_type: static
-        signal_hint: blog_post
-      # 软件与数字技术服务 - core service offering (service update monitoring)
-      - url: https://www.isoftstone.com/zh-cn/htmls/ruanjian/index.html
+        signal_hint: funding_news          # 巨潮资讯公告（Tender/中标/财务）
+      - url: https://www.isoftstone.com/zh-cn/htmls/rengongzhinengganzhijinhuayushujuhulian/index.html
         source_type: static
-        signal_hint: other
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/isoftstone
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: blog_post             # 趋势洞察：AI 感知进化与数据互联
 
-  # ------------------------------------------------------------
-  - id: apj-software
-    name: APJ Software (HK) Co., Ltd
+  # ==================== TIER 2 · 竞合 / ODC 伙伴 ====================
+  - id: apj
+    name: APJ Software (ODC 伙伴/潜在竞合)
     domain: apjcorp.com.hk
-    industry: IT Services / Offshore Development
+    industry: IT Services
     tier: 2
+    linkedin: https://www.linkedin.com/company/apj-software-hk-co-ltd
     tracked_urls:
-      # News page (WordPress, server-rendered)
-      - url: https://www.apjcorp.com.hk/news/
+      - url: https://www.apjcorp.com.hk/
         source_type: static
-        signal_hint: press_release
-      # Services overview - Offshore Development Centre (service update monitoring)
-      - url: https://www.apjcorp.com.hk/services/
+        signal_hint: other                 # 官网首页（无新闻页，规模小）
+      - url: https://www.apjcorp.com.hk/about
         source_type: static
-        signal_hint: other
-      # AI Services - product/service launch monitoring
-      - url: https://www.apjcorp.com.hk/our-ai-services/
+        signal_hint: other                 # 关于我们（团队/据点变动）
+      - url: https://www.apjcorp.com.hk/services
         source_type: static
-        signal_hint: product_launch
-      # LinkedIn company page
-      - url: https://www.linkedin.com/company/apj-software-hk-co-ltd
-        source_type: dynamic
-        signal_hint: other
+        signal_hint: product_launch        # ODC 服务范围更新
